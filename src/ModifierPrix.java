@@ -87,7 +87,7 @@ public class ModifierPrix {
             
             // Faire passer la promo à 1
             pstmt = conn.prepareStatement(
-                    "SELECT PRODUIT.ID_PRODUIT, PROMO " +
+                    "SELECT PRODUIT.ID_PRODUIT, PRODUIT.PROMO " +
                             "FROM LOT, PRODUIT " +
                             "WHERE PRODUIT.ID_PRODUIT = LOT.ID_ARTICLE " +
                             "  AND LOT.DATE_PEREMPTION BETWEEN TRUNC(SYSDATE) AND TRUNC(SYSDATE) + 7" +
@@ -120,7 +120,7 @@ public class ModifierPrix {
 
             
          
-            // Annuler la promo
+            // Faire passer la promo à 0
             pstmt = conn.prepareStatement(
                 "SELECT PRODUIT.ID_PRODUIT, PRODUIT.PROMO " +
                 "FROM PRODUIT " +
