@@ -1,0 +1,26 @@
+DROP TABLE Activite;
+DROP TABLE Adresseclient;
+DROP TABLE Allergene;
+DROP TABLE Apouractivite;
+DROP TABLE Apouradresse;
+DROP TABLE Apourallergene;
+DROP TABLE Apourlabel;
+DROP TABLE Article;
+DROP TABLE Client;
+DROP TABLE Commande;
+DROP TABLE Contenant;
+DROP TABLE Dispo;
+DROP TABLE EstContenu;
+DROP TABLE Estdispo;
+DROP TABLE IDclient;
+DROP TABLE Iddetermine;
+DROP TABLE Ligne;
+DROP TABLE Lot;
+DROP TABLE NomLabel;
+DROP TABLE Perte;
+DROP TABLE PoidsProduit;
+DROP TABLE Producteur;
+DROP TABLE Produit;
+DROP TABLE ProduitPC;
+DROP TABLE ProduitVrac;
+

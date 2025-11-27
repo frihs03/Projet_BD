@@ -1,0 +1,213 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{amsmath} 
+\geometry{margin=2.5cm}
+\onehalfspacing
+
+\title{Traduction Relationnelle du Diagramme Entité/Association}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Relations en 3FN (après vérification)}
+
+\textbf{Activite}(\underline{typeact})
+\begin{itemize}
+    \item typeact $\in \{\text{agriculteur}, \text{éleveur}, \text{fromager}, ...\}$
+\end{itemize}
+
+
+\bigskip
+\textbf{AdresseClient}(\underline{adresse\_client})
+
+\bigskip
+\textbf{Allergene}(\underline{allergene})
+
+\bigskip
+\textbf{APourActivite}(\underline{id\_producteur, typeact})
+\begin{itemize}
+    \item id\_producteur référence Producteur(id\_producteur)
+    \item typeact référence Activite(typeact)
+    \item Vérifier qu’un producteur a au moins une activité
+\end{itemize}
+
+\bigskip
+\textbf{APourAdresse}(\underline{email\_client, adresse\_client})
+\begin{itemize}
+    \item email\_client référence Client(email\_client)
+    \item adresse\_client référence AdresseClient(adresse\_client)
+    \item Vérifier qu’un client a au moins une adresse
+\end{itemize}
+
+\bigskip
+\textbf{APourAllergene}(\underline{id\_produit, allergene})
+\begin{itemize}
+    \item id\_produit référence Produit(id\_produit)
+    \item allergene référence Allergene(allergene)
+\end{itemize}
+
+\bigskip
+\textbf{APourLabel}(\underline{id\_produit, nom\_label})
+\begin{itemize}
+    \item id\_produit référence Produit(id\_produit)
+    \item nom\_label référence NomLabel(nom\_label)
+\end{itemize}
+
+\bigskip
+\textbf{Article}(\underline{id\_article})
+
+\bigskip
+\textbf{Client}(\underline{email\_client}, nom\_client, prenom\_client, numero\_client, id\_client)
+\begin{itemize}
+    \item id\_client référence IdClient(id\_client)
+\end{itemize}
+
+\bigskip
+\textbf{Commande}(\underline{id\_commande}, id\_client, date\_com, heure\_com, statut\_com, mode\_paiement, mode\_recuperation, date\_recuperation, statut\_paiement)
+\begin{itemize}
+    \item id\_client référence IdClient(id\_client)
+    \item Vérifier qu’un id\_client a passé au moins une commande
+    \item statut\_com $\in \{\text{En préparation}, \text{Prête}, \text{En livraison}, \text{Récupérée/Livrée}, \text{Annulée}\}$
+    \item mode\_paiement $\in \{\text{En ligne}, \text{En boutique}\}$
+    \item mode\_recuperation $\in \{\text{Retrait}, \text{Livraison}\}$
+    \item statut\_paiement $\in \{\text{Payée}, \text{Non payée}\}$
+
+\end{itemize}
+
+\bigskip
+\textbf{Contenant}(\underline{id\_contenant}, prix\_contenant, capacite, caractere, type\_cont)
+\begin{itemize}
+    \item id\_contenant référence Article(id\_article)
+    \item prix\_contenant $> 0$
+    \item capacite $> 0$
+    \item caractere $\in \{\text{réutilisable}, \text{jetable}\}$
+    \item type\_cont $\in \{\text{bocaux}, \text{sachet craft}, \text{sachet en tissu}, \text{papier ciré}\}$
+
+\end{itemize}
+
+\bigskip
+\textbf{EstContenu}(\underline{id\_produitvrac, id\_contenant})
+\begin{itemize}
+    \item id\_produitvrac référence ProduitVrac(id\_produitvrac)
+    \item id\_contenant référence Contenant(id\_contenant)
+    \item Vérifier qu’un contenant est associé à au moins un produit en vrac
+    \item Vérifier qu’un produit en vrac est associé à au moins un contenant
+\end{itemize}
+
+\bigskip
+\textbf{EstDispo}(\underline{id\_produit, id\_dispo})
+\begin{itemize}
+    \item id\_produit référence Produit(id\_produit)
+    \item id\_dispo référence Dispo(id\_dispo)
+\end{itemize}
+
+\bigskip
+\textbf{Dispo}(\underline{id\_dispo}, date\_d, date\_f)
+\begin{itemize}
+    \item date\_d $<$ date\_f
+\end{itemize}
+ 
+\bigskip
+\textbf{IdClient}(\underline{id\_client})
+
+\bigskip
+\textbf{IdDetermine}(\underline{id\_client, email\_client})
+\begin{itemize}
+    \item id\_client référence IdClient(id\_client)
+    \item email\_client référence Client(email\_client)
+\end{itemize}
+
+\bigskip
+\textbf{Ligne}(\underline{id\_ligne, id\_commande}, id\_article, quantite\_ligne, prix\_unit, sous\_total)
+\begin{itemize}
+    \item id\_commande référence Commande(id\_commande)
+    \item id\_article référence Article(id\_article)
+    \item Vérifier qu’une commande a au moins une ligne
+    \item quantite\_ligne $> 0$
+    \item prix\_unit $> 0$
+    \item sous\_total $> 0$
+
+\end{itemize}
+
+\bigskip
+\textbf{Lot}(\underline{id\_lot, id\_article}, quantite, date\_reception, type\_p, date\_peremption, promo)
+\begin{itemize}
+    \item id\_article référence Article(id\_article)
+    \item quantite $\geq 0$
+    \item type\_p $\in \{\text{DLUO}, \text{DLC}, \text{Contenant}\}$
+    \item promo $\in \{0,1\}$
+
+
+\end{itemize}
+
+\bigskip
+\textbf{NomLabel}(\underline{nom\_label})
+
+
+\bigskip
+\textbf{Perte}(\underline{id\_perte, id\_article, id\_lot}, date\_perte, nature\_perte, quantite\_perte)
+\begin{itemize}
+    \item (id\_article, id\_lot) référence Lot(id\_article, id\_lot)
+    \item quantite\_perte $\geq 0$
+
+\end{itemize}
+
+\bigskip
+\textbf{Producteur}(\underline{id\_producteur}, nom\_producteur, adresse\_producteur, latitude, longitude, email\_producteur)
+\begin{itemize}
+    \item $-90 \leq \text{latitude} \leq 90$
+    \item $-180 \leq \text{longitude} \leq 180$
+\end{itemize}
+
+
+\bigskip
+\textbf{Produit}(\underline{id\_produit}, nom\_produit, categorie\_prod, description\_prod, bio, origineGeo, id\_producteur)
+\begin{itemize}
+    \item id\_producteur référence Producteur(id\_producteur)
+    \item id\_produit référence Article(id\_article)
+    \item Vérifier qu’un producteur produit au moins un produit
+    \item categorie\_prod $\in \{\text{fromage}, \text{boisson}, \text{céréale}, \text{légumineuse}, \text{fruit~sec}, \text{huile}, ...\}$
+    \item bio $\in \{0,1\}$
+
+\end{itemize}
+
+\bigskip
+\textbf{ProduitPC}(\underline{id\_produitpc}, poids, prix\_vente, prix\_achat)
+\begin{itemize}
+    \item id\_produitpc référence Produit(id\_produit)
+    \item poids $> 0$
+    \item prix\_achat $> 0$
+    \item prix\_vente $> 0$
+\end{itemize}
+
+\bigskip
+\textbf{ProduitVrac}(\underline{id\_produitvrac}, prix\_ventekg, prix\_achatkg)
+\begin{itemize}
+    \item id\_produitvrac référence Produit(id\_produit)
+    \item prix\_ventekg $> 0$
+    \item prix\_achatkg $> 0$
+
+\end{itemize}
+
+\bigskip
+\section*{Contraintes non implémentables en relationnel}
+
+\begin{itemize}
+    \item Vérifier qu’un producteur a au moins une activité
+    \item Vérifier qu’un producteur produit au moins un produit
+    \item Vérifier qu’un contenant est associé à au moins un produit en vrac
+    \item Vérifier qu’un produit en vrac est associé à au moins un contenant
+    \item Vérifier qu’un id\_client a passé au moins une commande
+    \item Vérifier qu’une commande a au moins une ligne
+    \item Vérifier qu’un client a au moins une adresse
+\end{itemize}
+
+\end{document}
