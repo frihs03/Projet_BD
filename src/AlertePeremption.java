@@ -26,7 +26,8 @@ public class AlertePeremption {
                             "WHERE LOT.ID_ARTICLE = ARTICLE.ID_ARTICLE " +
                             "  AND ARTICLE.ID_ARTICLE = PRODUIT.ID_PRODUIT " +
                             "  AND LOT.TYPE_P = 'DLUO' " +
-                            "  AND LOT.DATE_PEREMPTION BETWEEN TRUNC(SYSDATE) AND TRUNC(SYSDATE) + 7"
+                            "  AND LOT.DATE_PEREMPTION BETWEEN TRUNC(SYSDATE) AND TRUNC(SYSDATE) + 7 "+
+                            "  AND LOT.QUANTITE > 0"
             );
 
 
@@ -48,7 +49,8 @@ public class AlertePeremption {
                             "WHERE LOT.ID_ARTICLE = ARTICLE.ID_ARTICLE " +
                             "  AND ARTICLE.ID_ARTICLE = PRODUIT.ID_PRODUIT " +
                             "  AND LOT.TYPE_P = 'DLC' " +
-                            "  AND LOT.DATE_PEREMPTION BETWEEN TRUNC(SYSDATE) AND TRUNC(SYSDATE) + 7"
+                            "  AND LOT.DATE_PEREMPTION BETWEEN TRUNC(SYSDATE) AND TRUNC(SYSDATE) + 7 "+
+                            "  AND LOT.QUANTITE >0"
             );
 
             System.out.println(" --- Produits à DLC (< 7 jours) ---");

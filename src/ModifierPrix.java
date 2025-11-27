@@ -14,28 +14,82 @@ public class ModifierPrix {
             conn.setAutoCommit(false);
             conn.setTransactionIsolation(Connection.TRANSACTION_SERIALIZABLE);
 
-            // Modifier le prix
+            // Appliquer promotion à produitpc
             double remise = 0.7; // -30 %
             PreparedStatement pstmt = conn.prepareStatement(
-                    "UPDATE LIGNE " +
-                            "SET LIGNE.PRIX_UNIT = LIGNE.PRIX_UNIT * ? " +
-                            "WHERE ID_ARTICLE IN ( " +
+                    "UPDATE PRODUITPC " +
+                            "SET PRODUITPC.PRIX_VENTE =PRODUITPC.PRIX_VENTE * ? " +
+                            "WHERE PRODUITPC.ID_PRODUITPC IN ( " +
                             "    SELECT PRODUIT.ID_PRODUIT " +
-                            "    FROM LOT, LIGNE, PRODUIT " +
+                            "    FROM LOT, PRODUIT " +
                             "    WHERE PRODUIT.ID_PRODUIT = LOT.ID_ARTICLE " +
-                            "      AND LIGNE.ID_ARTICLE = PRODUIT.ID_PRODUIT " +
                             "      AND LOT.DATE_PEREMPTION BETWEEN TRUNC(SYSDATE) AND TRUNC(SYSDATE) + 7 " +
                             "      AND PRODUIT.PROMO = 0" +
                             ")"
             );
             pstmt.setDouble(1, remise);
             pstmt.executeUpdate();
+            
+            //Annuler promotion à produitpc
+            pstmt = conn.prepareStatement(
+            	    "UPDATE PRODUITPC " +
+            	    "SET PRODUITPC.PRIX_VENTE = PRODUITPC.PRIX_VENTE / ? " +
+            	    "WHERE PRODUITPC.ID_PRODUITPC IN ( " +
+            	    "   SELECT PRODUIT.ID_PRODUIT " +
+            	    "   FROM PRODUIT " +
+            	    "   WHERE PRODUIT.PROMO = 1 " +
+            	    "   AND NOT EXISTS ( " +
+            	    "       SELECT 1 " +
+            	    "       FROM LOT " +
+            	    "       WHERE LOT.ID_ARTICLE = PRODUIT.ID_PRODUIT " +
+            	    "       AND LOT.DATE_PEREMPTION BETWEEN TRUNC(SYSDATE) AND TRUNC(SYSDATE) + 7 " +
+            	    "   ) " +
+            	    ")"
+            	);
+
+            pstmt.setDouble(1, remise);
+            pstmt.executeUpdate();
+            
+            //Appliquer promotion à produitvrac
+            pstmt = conn.prepareStatement(
+                    "UPDATE PRODUITVRAC " +
+                            "SET PRODUITVRAC.PRIX_VENTEKG =PRODUITVRAC.PRIX_VENTEKG * ? " +
+                            "WHERE PRODUITVRAC.ID_PRODUITVRAC IN ( " +
+                            "    SELECT PRODUIT.ID_PRODUIT " +
+                            "    FROM LOT, PRODUIT " +
+                            "    WHERE PRODUIT.ID_PRODUIT = LOT.ID_ARTICLE " +
+                            "      AND LOT.DATE_PEREMPTION BETWEEN TRUNC(SYSDATE) AND TRUNC(SYSDATE) + 7 " +
+                            "      AND PRODUIT.PROMO = 0" +
+                            ")"
+            );
+            pstmt.setDouble(1, remise);
+            pstmt.executeUpdate();
+            
+          //Annuler promotion à produitvrac
+            pstmt = conn.prepareStatement(
+            	    "UPDATE PRODUITVRAC " +
+            	    "SET PRODUITVRAC.PRIX_VENTEKG = PRODUITVRAC.PRIX_VENTEKG / ? " +
+            	    "WHERE PRODUITVRAC.ID_PRODUITVRAC IN ( " +
+            	    "   SELECT PRODUIT.ID_PRODUIT " +
+            	    "   FROM PRODUIT " +
+            	    "   WHERE PRODUIT.PROMO = 1 " +
+            	    "   AND NOT EXISTS ( " +
+            	    "       SELECT 1 " +
+            	    "       FROM LOT " +
+            	    "       WHERE LOT.ID_ARTICLE = PRODUIT.ID_PRODUIT " +
+            	    "       AND LOT.DATE_PEREMPTION BETWEEN TRUNC(SYSDATE) AND TRUNC(SYSDATE) + 7 " +
+            	    "   ) " +
+            	    ")"
+            	);
+
+            pstmt.setDouble(1, remise);
+            pstmt.executeUpdate();
+            
             // Faire passer la promo à 1
             pstmt = conn.prepareStatement(
                     "SELECT PRODUIT.ID_PRODUIT, PROMO " +
-                            "FROM LOT, LIGNE, PRODUIT " +
+                            "FROM LOT, PRODUIT " +
                             "WHERE PRODUIT.ID_PRODUIT = LOT.ID_ARTICLE " +
-                            "  AND LIGNE.ID_ARTICLE = PRODUIT.ID_PRODUIT " +
                             "  AND LOT.DATE_PEREMPTION BETWEEN TRUNC(SYSDATE) AND TRUNC(SYSDATE) + 7" +
                             "  AND PRODUIT.PROMO = 0"
             );
@@ -57,9 +111,53 @@ public class ModifierPrix {
                     System.out.println("Promo activée pour ID_PRODUIT = " + idProduit);
                 }
             }
-            if (lignes != 0) System.out.println(lignes + " prix des produits mis à jour !");
-            else System.out.println("Aucun prix de produits mis à jour !");
+           
+            if (lignes != 0) {
+                System.out.println(lignes + " prix de produit(s) mis à jour !");
+            } else {
+                System.out.println("Aucun prix de produit mis à jour.");
+            }
+
             
+         
+            // Annuler la promo
+            pstmt = conn.prepareStatement(
+                "SELECT PRODUIT.ID_PRODUIT, PRODUIT.PROMO " +
+                "FROM PRODUIT " +
+                "WHERE PRODUIT.PROMO = 1 " +
+                "  AND NOT EXISTS ( " +
+                "      SELECT 1 " +
+                "      FROM LOT, ARTICLE " +
+                "      WHERE LOT.ID_ARTICLE = ARTICLE.ID_ARTICLE " +
+                "        AND ARTICLE.ID_ARTICLE= PRODUIT.ID_PRODUIT " +
+                "        AND LOT.DATE_PEREMPTION BETWEEN TRUNC(SYSDATE) AND TRUNC(SYSDATE) + 7 " +
+                "  )"
+            );
+
+            rs = pstmt.executeQuery();
+            int lignesAnnulees = 0;
+            while (rs.next()) {
+                int idProduit = rs.getInt(1);   // ID_PRODUIT
+                PreparedStatement pstmt2 = conn.prepareStatement(
+                    "UPDATE PRODUIT SET PROMO = 0 WHERE ID_PRODUIT = ?"
+                );
+                pstmt2.setInt(1, idProduit);
+                lignesAnnulees ++;
+                pstmt2.executeUpdate();
+                pstmt2.close();
+
+                System.out.println("Promo annulée pour ID_PRODUIT = " + idProduit);
+            }
+
+            rs.close();
+            pstmt.close();
+            if (lignesAnnulees == 0) {
+                System.out.println("Aucun produit n'a été retiré de la promotion.");
+            } else {
+                System.out.println(lignesAnnulees + " prix de produit(s) ont été rétablis.");
+            }
+
+
             pstmt.close();
             conn.commit();
             conn.close();
