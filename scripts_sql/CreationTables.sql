@@ -47,7 +47,6 @@ CREATE TABLE Produit(
     bio NUMBER(1),
     origineGeo VARCHAR(50),
     id_producteur NUMBER(10),
-    promo NUMBER(1),
     CONSTRAINT pk_produit PRIMARY KEY (id_produit),
     CONSTRAINT nn_nomp CHECK (nom_produit is not NULL),
     CONSTRAINT chk_cat CHECK (categorie_prod IN ('fromage','boisson','céréale','légumineuse','fruit sec','huile')),
@@ -153,7 +152,7 @@ CREATE TABLE Perte(
     CONSTRAINT pk_id_perte PRIMARY KEY (id_perte,id_article,id_lot),
     CONSTRAINT fk_id_article_lot FOREIGN KEY (id_article,id_lot) REFERENCES Lot(id_article,id_lot),
     CONSTRAINT nn_date_perte CHECK (date_perte is not null),
-    CONSTRAINT nn_nature_perte CHECK (nature_perte is not null),
+    CONSTRAINT nn_nature_perte CHECK (nature_perte IN ('casse','vol','abimé')),
     CONSTRAINT chk_quantite_perte CHECK (quantite_perte >= 0));
     
 
