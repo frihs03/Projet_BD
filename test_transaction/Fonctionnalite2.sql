@@ -1,2 +1,0 @@
-/*Fonctionnalité 2*/
-
