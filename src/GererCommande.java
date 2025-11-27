@@ -37,7 +37,6 @@ public class GererCommande {
                 System.out.println("Commande introuvable !");
                 conn.rollback();
                 conn.close();
-                return;
             }
 
             String statut = rs.getString("statut_com");
@@ -45,9 +44,6 @@ public class GererCommande {
 
             rs.close();
             psInfo.close();
-
-            System.out.println("Statut actuel : " + statut);
-            System.out.println("Mode de récupération : " + modeR);
 
             //  Déterminer les transitions autorisées
 
@@ -81,16 +77,10 @@ public class GererCommande {
 
             else {
                 System.out.println("Aucune transition possible depuis ce statut.");
-                conn.rollback();
-                conn.close();
-                return;
             }
 
             if (nouveauStatut == null) {
                 System.out.println("Action annulée.");
-                conn.rollback();
-                conn.close();
-                return;
             }
 
             //  Faire la mise à jour du statut
@@ -104,6 +94,7 @@ public class GererCommande {
             psMaj.close();
 
             System.out.println("Nouveau statut : " + nouveauStatut);
+            assert(nouveauStatut==null);
             if (nouveauStatut.equals("Récupérée/Livrée") && modeR.equalsIgnoreCase("Retrait")) {
 
             PreparedStatement psPay = conn.prepareStatement(

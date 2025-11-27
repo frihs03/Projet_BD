@@ -19,13 +19,13 @@ public class AfficheCommande {
                 "WHERE statut_com = 'En préparation' "
             );
             ResultSet rsPC = psPC.executeQuery();
-            System.out.printf("%-20s %-20s %-20s %-20s%n", "ID commande", "Mode Récuperation","Statut paiement", "Statut commande");
+            System.out.printf("%-15s %-15s %-15s %-15s%n", "ID commande", "Mode Récuperation","Statut paiement", "Statut commande");
             while (rsPC.next()) {
                 int id_commande = rsPC.getInt(1);
                 String mode_recuperation = rsPC.getString(2);
                 String statut_paiement = rsPC.getString(3);
                 String statut_com = rsPC.getString(4);
-                System.out.printf("%-20s %-20s %-20s %-20s%n", id_commande, mode_recuperation, statut_paiement, statut_com);
+                System.out.printf("%-15s %-15s %-15s %-15s%n", id_commande, mode_recuperation, statut_paiement, statut_com);
             }
             rsPC.close();
             psPC.close();
