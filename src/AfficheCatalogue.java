@@ -23,13 +23,13 @@ public class AfficheCatalogue {
             );
             ResultSet rsPC = psPC.executeQuery();
             System.out.println("\n --- Produits pré-conditionnés ---");
-            System.out.printf("%-10s %-20s %-15s %-15s%n", "ID Article", "Nom Article","Prix de vente", "Poids (g)");
+            System.out.printf("%-15s %-15s %-15s %-15s%n", "ID Article", "Nom Article","Prix de vente", "Poids (g)");
             while (rsPC.next()) {
                 int id_article = rsPC.getInt(1);
                 String nom_produit = rsPC.getString(2);
                 double prix_vente = rsPC.getDouble(3);
                 int poids = rsPC.getInt(4);
-                System.out.printf("%-10s %-20s %-15s %-15s%n", id_article, nom_produit, prix_vente+" €/unité", poids);
+                System.out.printf("%-15s %-15s %-15s %-15s%n", id_article, nom_produit, prix_vente+" €/unité", poids);
             }
             rsPC.close();
             psPC.close();
@@ -44,12 +44,12 @@ public class AfficheCatalogue {
             );
             ResultSet rsVrac = psVrac.executeQuery();
             System.out.println("\n --- Produits VRAC ---");
-            System.out.printf("%-10s %-20s %-15s%n", "ID Article", "Nom Article", "Prix de vente (€/kg)");
+            System.out.printf("%-15s %-15s %-15s%n", "ID Article", "Nom Article", "Prix de vente (€/kg)");
             while (rsVrac.next()) {
                 int id_article = rsVrac.getInt(1);
                 String nom_produit = rsVrac.getString(2);
                 double prix_vente = rsVrac.getDouble(3);
-                System.out.printf("%-10s %-20s %-15s%n", id_article, nom_produit, prix_vente);
+                System.out.printf("%-15s %-15s %-15s%n", id_article, nom_produit, prix_vente);
             }
             rsVrac.close();
             psVrac.close();
@@ -60,12 +60,12 @@ public class AfficheCatalogue {
             );
             ResultSet rsCont = psCont.executeQuery();
             System.out.println("\n --- Contenants ---");
-            System.out.printf("%-10s %-20s %-15s%n", "ID Contenant", "Type Contenant", "Prix (€)");
+            System.out.printf("%-20s %-20s %-20s%n", "ID Contenant", "Type Contenant", "Prix (€)");
             while (rsCont.next()) {
                 int id_contenant = rsCont.getInt(1);
                 String type_cont = rsCont.getString(2);
                 double prix_contenant = rsCont.getDouble(3);
-                System.out.printf("%-10s %-20s %-15s%n", id_contenant, type_cont, prix_contenant);
+                System.out.printf("%-20s %-20s %-20s%n", id_contenant, type_cont, prix_contenant);
             }
             rsCont.close();
             psCont.close();

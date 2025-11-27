@@ -29,9 +29,8 @@ public class Test2 {
                         new AfficheCommande();
                         break;
                     case 5:
-                        System.out.println("Au revoir !");
-                        sc.close();
-                        System.exit(0);
+                        System.out.println("Retour au menu principal... !");
+                        return;
                     default:
                         System.out.println("Votre choix est invalide");
                         break;

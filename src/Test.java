@@ -23,6 +23,7 @@ public class Test {
                         } else System.out.println("Votre mot de passe est invalide");
                         break;
                     case 3 : 
+                        System.out.println("Au revoir !");
                         sc.close();
                         System.exit(0);
                         break;

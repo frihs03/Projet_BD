@@ -33,11 +33,9 @@ public class Test1 {
                         break;
 
                     case 4:
-                        System.out.println("Au revoir !");
-                        sc.close();
-                        System.exit(0);
-                        break;
-
+                        System.out.println("Retour au menu principal... !");
+                        return;
+                        
                     default:
                         System.out.println("Votre choix est invalide !");
                         break;
