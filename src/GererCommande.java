@@ -94,7 +94,7 @@ public class GererCommande {
             psMaj.close();
 
             System.out.println("Nouveau statut : " + nouveauStatut);
-            assert(nouveauStatut==null);
+            assert(nouveauStatut=null);
             if (nouveauStatut.equals("Récupérée/Livrée") && modeR.equalsIgnoreCase("Retrait")) {
 
             PreparedStatement psPay = conn.prepareStatement(
