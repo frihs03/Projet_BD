@@ -107,6 +107,7 @@
 \begin{itemize}
     \item id\_produit référence Produit(id\_produit)
     \item id\_dispo référence Dispo(id\_dispo)
+    \item Vérifier qu'un produit a au moins une période de disponibilité
 \end{itemize}
 
 \bigskip
@@ -203,12 +204,15 @@
 
 \begin{itemize}
     \item Vérifier qu’un producteur a au moins une activité
-    \item Vérifier qu’un producteur produit au moins un produit
+    \item Vérifier qu’un client a au moins une adresse
+    \item Vérifier qu’un id\_client a passé au moins une commande
     \item Vérifier qu’un contenant est associé à au moins un produit en vrac
     \item Vérifier qu’un produit en vrac est associé à au moins un contenant
-    \item Vérifier qu’un id\_client a passé au moins une commande
+    \item Vérifier qu'un produit a au moins une période de disponibilité    
     \item Vérifier qu’une commande a au moins une ligne
-    \item Vérifier qu’un client a au moins une adresse
+    \item Vérifier qu’un producteur produit au moins un produit
+    \item Vérifier qu'un article est soit un produit, soit un contenant (obligatoire ou)
+    \item Vérifier qu'un produit est soit un produit en préconditionné, soit un produit en vrac (obligatoire ou)
 \end{itemize}
 
 \end{document}
