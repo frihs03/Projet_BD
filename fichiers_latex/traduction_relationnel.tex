@@ -138,12 +138,11 @@
 \end{itemize}
 
 \bigskip
-\textbf{Lot}(\underline{id\_lot, id\_article}, quantite, date\_reception, type\_p, date\_peremption, promo)
+\textbf{Lot}(\underline{id\_lot, id\_article}, quantite, date\_reception, type\_p, date\_peremption)
 \begin{itemize}
     \item id\_article référence Article(id\_article)
     \item quantite $\geq 0$
     \item type\_p $\in \{\text{DLUO}, \text{DLC}, \text{Contenant}\}$
-    \item promo $\in \{0,1\}$
 
 
 \end{itemize}
@@ -157,6 +156,7 @@
 \begin{itemize}
     \item (id\_article, id\_lot) référence Lot(id\_article, id\_lot)
     \item quantite\_perte $\geq 0$
+    \item nature\_perte $\in \{\text{casse}, \text{vol}, \text{abimé}\}$ 
 
 \end{itemize}
 
@@ -169,13 +169,14 @@
 
 
 \bigskip
-\textbf{Produit}(\underline{id\_produit}, nom\_produit, categorie\_prod, description\_prod, bio, origineGeo, id\_producteur)
+\textbf{Produit}(\underline{id\_produit}, nom\_produit, categorie\_prod, description\_prod, bio, origineGeo, id\_producteur, promo)
 \begin{itemize}
     \item id\_producteur référence Producteur(id\_producteur)
     \item id\_produit référence Article(id\_article)
     \item Vérifier qu’un producteur produit au moins un produit
     \item categorie\_prod $\in \{\text{fromage}, \text{boisson}, \text{céréale}, \text{légumineuse}, \text{fruit~sec}, \text{huile}, ...\}$
     \item bio $\in \{0,1\}$
+    \item promo $\in \{0,1\}$
 
 \end{itemize}
 

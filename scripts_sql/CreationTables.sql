@@ -46,13 +46,15 @@ CREATE TABLE Produit(
     description_prod VARCHAR(50),
     bio NUMBER(1),
     origineGeo VARCHAR(50),
-    id_producteur NUMBER(10),
+    id_producteur NUMBER(10), 
+    promo NUMBER(1),
     CONSTRAINT pk_produit PRIMARY KEY (id_produit),
     CONSTRAINT nn_nomp CHECK (nom_produit is not NULL),
     CONSTRAINT chk_cat CHECK (categorie_prod IN ('fromage','boisson','céréale','légumineuse','fruit sec','huile')),
     CONSTRAINT nn_description CHECK (description_prod is not NULL),
     CONSTRAINT chk_bio CHECK (bio IN (0,1)),
     CONSTRAINT chk_origine CHECK (origineGeo is not NULL),
+    CONSTRAINT chk_promo CHECK (promo IN (0,1)),
     CONSTRAINT fk_idproducteur FOREIGN KEY (id_producteur) REFERENCES Producteur(id_producteur),
     CONSTRAINT fk_idproduit FOREIGN KEY (id_produit) REFERENCES Article(id_article));
     
@@ -134,13 +136,11 @@ CREATE TABLE Lot(
     date_reception DATE,
     type_p VARCHAR(30),
     date_peremption DATE,
-    promo NUMBER(1),
     CONSTRAINT pk_idlot PRIMARY KEY (id_lot,id_article),
     CONSTRAINT fk_id_article FOREIGN KEY (id_article) REFERENCES Article(id_article),
     CONSTRAINT chk_quantite CHECK (quantite >=0),
     CONSTRAINT nn_date_reception CHECK (date_reception is not null),
-    CONSTRAINT chk_type_p CHECK (type_p IN ('DLUO', 'DLC','Contenant')),
-    CONSTRAINT chk_promo CHECK (promo IN (0,1)));
+    CONSTRAINT chk_type_p CHECK (type_p IN ('DLUO', 'DLC','Contenant')));
 
 CREATE TABLE Perte(
     id_article NUMBER(10),
