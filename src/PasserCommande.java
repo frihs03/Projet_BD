@@ -69,6 +69,9 @@ public class PasserCommande {
                 int choix1 = sc.nextInt();
                 sc.nextLine();
                 if (choix1 == 1) {
+                    // On lui demande son adresse
+                    System.out.print("Veuillez saisir votre adresse : ");
+                    String adresse = sc.nextLine();
                     // On génère un idclient
                     int ic;
                     PreparedStatement psIc = conn.prepareStatement("select max(id_client) from idclient ");
@@ -84,6 +87,12 @@ public class PasserCommande {
                     PreparedStatement insertIc = conn.prepareStatement("INSERT INTO idclient(id_client) VALUES(?)");
                     insertIc.setInt(1, ic);
                     insertIc.executeUpdate();
+
+                    // On insère l'adresse client dans la table adresseClient
+                    PreparedStatement insertadr = conn.prepareStatement("INSERT INTO adresse(adresse) VALUES(?)");
+                    insertadr.setString(1, adresse);
+                    insertadr.executeUpdate();
+
                     idClient = ic;
 
                     System.out.println("Client anonyme créé avec l'ID : " + idClient);
